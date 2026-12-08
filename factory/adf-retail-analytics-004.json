@@ -1,0 +1,16 @@
+{
+	"name": "adf-retail-analytics-004",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "5cce4435-f910-424f-a15b-e11133fdb31e",
+		"tenantId": "59d93372-5d8a-454d-b4a7-2e40dea39bea"
+	}
+}

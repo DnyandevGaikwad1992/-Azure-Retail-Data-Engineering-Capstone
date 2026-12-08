@@ -1,0 +1,36 @@
+{
+	"name": "DS_Local_Products",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Local_Files",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "Sheet",
+			"location": {
+				"type": "FileServerLocation",
+				"fileName": "Products.xlsx"
+			}
+		},
+		"schema": [
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

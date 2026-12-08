@@ -1,0 +1,6 @@
+{
+	"name": "IR-Local-PC",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

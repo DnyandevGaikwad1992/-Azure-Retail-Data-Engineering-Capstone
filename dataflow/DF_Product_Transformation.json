@@ -1,0 +1,83 @@
+{
+	"name": "DF_Product_Transformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Bronze_Products",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Silver_Products",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "select1"
+				},
+				{
+					"name": "aggregate1"
+				},
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "filter2"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          Prop_0 as string,",
+				"          Prop_1 as string,",
+				"          Prop_2 as string,",
+				"          Prop_3 as string,",
+				"          Prop_4 as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1",
+				"source1 filter(Prop_0 != 'ProductID') ~> filter1",
+				"filter1 select(mapColumn(",
+				"          ProductID = Prop_0,",
+				"          ProductName = Prop_1,",
+				"          Category = Prop_2,",
+				"          Brand = Prop_3,",
+				"          Price = Prop_4",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 aggregate(groupBy(ProductID),",
+				"     ProductName = first(ProductName),",
+				"          Category = first(Category),",
+				"          Brand = first(Brand),",
+				"          Price = first(Price)) ~> aggregate1",
+				"aggregate1 derive(ProductName = trim(ProductName),",
+				"          Category = upper(trim(Category)),",
+				"          Brand = iif(isNull(Brand) || trim(Brand) == '', 'UNKNOWN', trim(Brand)),",
+				"          Price = toDouble(Price)) ~> derivedColumn1",
+				"derivedColumn1 filter(!isNull(ProductID) && Price > 0) ~> filter2",
+				"filter2 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink1"
+			]
+		}
+	}
+}

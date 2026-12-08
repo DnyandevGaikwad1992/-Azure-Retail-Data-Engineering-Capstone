@@ -1,0 +1,97 @@
+{
+	"name": "DF_Customer_Transformation",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Bronze_Customers",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Silver_Customers",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "aggregate1"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "select1"
+				},
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "filter2"
+				},
+				{
+					"name": "assert1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          CustomerID as short,",
+				"          CustomerName as string,",
+				"          Gender as string,",
+				"          Age as short,",
+				"          City as string,",
+				"          State as string,",
+				"          JoinDate as date",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1",
+				"source1 aggregate(groupBy(CustomerID),",
+				"     CustomerName = first(CustomerName),",
+				"          Gender = first(Gender),",
+				"          Age = first(Age),",
+				"          City = first(City),",
+				"          State = first(State),",
+				"          JoinDate = first(JoinDate)) ~> aggregate1",
+				"aggregate1 filter(!isNull(CustomerID) && !isNull(CustomerName) && !isNull(City)) ~> filter1",
+				"filter1 select(mapColumn(",
+				"          Customer_ID = CustomerID,",
+				"          Customer_Name = CustomerName,",
+				"          Gender,",
+				"          Age,",
+				"          City,",
+				"          State,",
+				"          Join_Date = JoinDate",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 derive(Age = iif(isNull(Age), 18, toInteger(Age)),",
+				"          Join_Date = toDate(toString(Join_Date), 'dd-MM-yyyy'),",
+				"          Customer_Name = trim(Customer_Name),",
+				"          City = upper(trim(City)),",
+				"          State = upper(trim(State))) ~> derivedColumn1",
+				"derivedColumn1 filter(Age >= 18 && Age <= 100) ~> filter2",
+				"filter2 assert(expectTrue(!isNull(Customer_ID), false, 'NotNull_ID'),",
+				"     expectTrue(Age > 0, false, 'Valid_Age'),",
+				"     expectTrue(!isNull(City), false, 'NotNull_City')) ~> assert1",
+				"assert1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     truncate: true,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink1"
+			]
+		}
+	}
+}
