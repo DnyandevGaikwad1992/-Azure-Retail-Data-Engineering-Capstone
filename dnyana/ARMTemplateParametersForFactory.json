@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "dnyana"
+		},
+		"LS_ADLS_Retail_accountKey": {
+			"value": ""
+		},
+		"LS_Local_Files_password": {
+			"value": ""
+		},
+		"LS_ADLS_Retail_properties_typeProperties_url": {
+			"value": "https://technoretail2026.dfs.core.windows.net/"
+		},
+		"LS_Local_Files_properties_typeProperties_host": {
+			"value": "C:\\Users\\Mauli\\Downloads\\Capstone Project-20261130T100321Z-1-001\\input_file"
+		},
+		"LS_Local_Files_properties_typeProperties_userId": {
+			"value": "Mauli"
+		}
+	}
+}
