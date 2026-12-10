@@ -8,6 +8,7 @@
 		"annotations": [],
 		"type": "Excel",
 		"typeProperties": {
+			"sheetName": "Sheet",
 			"location": {
 				"type": "FileServerLocation",
 				"fileName": "Orders.xlsx"
