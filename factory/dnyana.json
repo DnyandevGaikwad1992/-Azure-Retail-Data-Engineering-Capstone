@@ -1,0 +1,16 @@
+{
+	"name": "dnyana",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "535ba9d2-686c-473e-8e8a-dbade596f10a",
+		"tenantId": "c86bf003-cec6-4612-9143-64501e270924"
+	}
+}
