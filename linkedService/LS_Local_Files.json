@@ -1,0 +1,17 @@
+{
+	"name": "LS_Local_Files",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "FileServer",
+		"typeProperties": {
+			"host": "C:\\Users\\Mauli\\Downloads\\Capstone Project-20261130T100321Z-1-001\\input_file",
+			"userId": "Mauli",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJkYjE1NGQwMS0wMjhiLTQ4MjYtODAwYy1hMDg3YTY5MDZiN2QiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "IR-Local-P",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}
