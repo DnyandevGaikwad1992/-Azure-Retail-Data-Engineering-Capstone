@@ -1,0 +1,26 @@
+{
+	"name": "DS_Synapse_Category_Sales",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Synapse_Retail",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Category",
+				"type": "varchar"
+			},
+			{
+				"name": "Category_Revenue",
+				"type": "float",
+				"precision": 15
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "category_sales"
+		}
+	}
+}

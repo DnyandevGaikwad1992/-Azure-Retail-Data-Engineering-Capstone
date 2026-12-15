@@ -1,0 +1,35 @@
+{
+	"name": "DS_Synapse_Product_Summary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Synapse_Retail",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "ProductID",
+				"type": "varchar"
+			},
+			{
+				"name": "ProductName",
+				"type": "varchar"
+			},
+			{
+				"name": "Total_Quantity_Sold",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Total_Revenue",
+				"type": "float",
+				"precision": 15
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "product_summary"
+		}
+	}
+}

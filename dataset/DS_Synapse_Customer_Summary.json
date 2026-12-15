@@ -1,0 +1,35 @@
+{
+	"name": "DS_Synapse_Customer_Summary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Synapse_Retail",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Customer_ID",
+				"type": "varchar"
+			},
+			{
+				"name": "Customer_Name",
+				"type": "varchar"
+			},
+			{
+				"name": "Total_Orders",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Total_Spend",
+				"type": "float",
+				"precision": 15
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "customer_summary"
+		}
+	}
+}

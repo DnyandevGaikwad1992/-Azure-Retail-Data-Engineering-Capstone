@@ -1,0 +1,26 @@
+{
+	"name": "DS_Synapse_State_Sales",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Synapse_Retail",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "State",
+				"type": "varchar"
+			},
+			{
+				"name": "State_Revenue",
+				"type": "float",
+				"precision": 15
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "state_sales"
+		}
+	}
+}

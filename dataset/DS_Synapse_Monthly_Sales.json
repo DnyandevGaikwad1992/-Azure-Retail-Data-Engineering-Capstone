@@ -1,0 +1,32 @@
+{
+	"name": "DS_Synapse_Monthly_Sales",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Synapse_Retail",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Order_Year",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Order_Month",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Monthly_Revenue",
+				"type": "float",
+				"precision": 15
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "monthly_sales"
+		}
+	}
+}
