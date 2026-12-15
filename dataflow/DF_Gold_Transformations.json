@@ -49,12 +49,24 @@
 					"name": "sink2"
 				},
 				{
+					"dataset": {
+						"referenceName": "DS_Gold_Monthly_Sales",
+						"type": "DatasetReference"
+					},
 					"name": "sink3"
 				},
 				{
+					"dataset": {
+						"referenceName": "DS_Gold_State_Sales",
+						"type": "DatasetReference"
+					},
 					"name": "sink4"
 				},
 				{
+					"dataset": {
+						"referenceName": "DS_Gold_Category_Sales",
+						"type": "DatasetReference"
+					},
 					"name": "sink5"
 				}
 			],
@@ -188,14 +200,26 @@
 				"     skipDuplicateMapOutputs: true) ~> sink2",
 				"aggregate3 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> sink3",
 				"aggregate2 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> sink4",
 				"aggregate1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     format: 'parquet',",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> sink5"
 			]
