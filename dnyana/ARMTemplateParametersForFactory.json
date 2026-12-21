@@ -11,6 +11,9 @@
 		"LS_Local_Files_password": {
 			"value": ""
 		},
+		"LS_Synapse_Retail_password": {
+			"value": ""
+		},
 		"LS_ADLS_Retail_properties_typeProperties_url": {
 			"value": "https://technoretail2026.dfs.core.windows.net/"
 		},
@@ -19,6 +22,15 @@
 		},
 		"LS_Local_Files_properties_typeProperties_userId": {
 			"value": "Mauli"
+		},
+		"LS_Synapse_Retail_properties_typeProperties_server": {
+			"value": "synw-retail-capstone-01.sql.azuresynapse.net"
+		},
+		"LS_Synapse_Retail_properties_typeProperties_database": {
+			"value": "retail_dw"
+		},
+		"LS_Synapse_Retail_properties_typeProperties_userName": {
+			"value": "sqladminuser"
 		}
 	}
 }

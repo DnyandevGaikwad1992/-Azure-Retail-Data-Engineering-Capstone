@@ -15,6 +15,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'LS_Local_Files'"
 		},
+		"LS_Synapse_Retail_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_Synapse_Retail'"
+		},
 		"LS_ADLS_Retail_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://technoretail2026.dfs.core.windows.net/"
@@ -26,6 +30,18 @@
 		"LS_Local_Files_properties_typeProperties_userId": {
 			"type": "string",
 			"defaultValue": "Mauli"
+		},
+		"LS_Synapse_Retail_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "synw-retail-capstone-01.sql.azuresynapse.net"
+		},
+		"LS_Synapse_Retail_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "retail_dw"
+		},
+		"LS_Synapse_Retail_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sqladminuser"
 		},
 		"containerUri": {
 			"type": "string",
@@ -57,17 +73,20 @@
 					"LS_ADLS_Retail_accountKey": {
 						"value": "[parameters('LS_ADLS_Retail_accountKey')]"
 					},
-					"LS_Local_Files_password": {
-						"value": "[parameters('LS_Local_Files_password')]"
+					"LS_Synapse_Retail_password": {
+						"value": "[parameters('LS_Synapse_Retail_password')]"
 					},
 					"LS_ADLS_Retail_properties_typeProperties_url": {
 						"value": "[parameters('LS_ADLS_Retail_properties_typeProperties_url')]"
 					},
-					"LS_Local_Files_properties_typeProperties_host": {
-						"value": "[parameters('LS_Local_Files_properties_typeProperties_host')]"
+					"LS_Synapse_Retail_properties_typeProperties_server": {
+						"value": "[parameters('LS_Synapse_Retail_properties_typeProperties_server')]"
 					},
-					"LS_Local_Files_properties_typeProperties_userId": {
-						"value": "[parameters('LS_Local_Files_properties_typeProperties_userId')]"
+					"LS_Synapse_Retail_properties_typeProperties_database": {
+						"value": "[parameters('LS_Synapse_Retail_properties_typeProperties_database')]"
+					},
+					"LS_Synapse_Retail_properties_typeProperties_userName": {
+						"value": "[parameters('LS_Synapse_Retail_properties_typeProperties_userName')]"
 					}
 				}
 			},
@@ -86,6 +105,15 @@
 				"parameters": {
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
+					},
+					"LS_Local_Files_password": {
+						"value": "[parameters('LS_Local_Files_password')]"
+					},
+					"LS_Local_Files_properties_typeProperties_host": {
+						"value": "[parameters('LS_Local_Files_properties_typeProperties_host')]"
+					},
+					"LS_Local_Files_properties_typeProperties_userId": {
+						"value": "[parameters('LS_Local_Files_properties_typeProperties_userId')]"
 					}
 				}
 			},
